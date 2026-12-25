@@ -1,6 +1,6 @@
 #include "matrixOp.h"
 #include <stdlib.h>
-
+#include <math.h>
 float* matrixAddition(float* matrixA, float* matrixB, int rows, int cols) {
     if (matrixA == NULL || matrixB == NULL || rows <= 0 || cols <= 0) {
         return NULL;
