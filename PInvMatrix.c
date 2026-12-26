@@ -1,24 +1,25 @@
 
 #include "matrixOp.h"
-#include <cstdlib>
+#include <stdlib.h>
 
+// 計算偽逆矩陣
 float* pseudoInverse(float* matrix, int rows, int cols)
 {
-    if (matrix == nullptr || rows <= 0 || cols <= 0)
-        return nullptr;
+    if (matrix == NULL || rows <= 0 || cols <= 0)
+        return NULL;
 
     int size = (rows >= cols) ? cols : rows;
 
     if (size != 2 && size != 3)
-        return nullptr;
+        return NULL;
 
     // 建立轉置矩陣
-    float* AT = (float*)malloc(
+    float* AT = malloc(
         (size_t)rows * cols * sizeof(float)
     );
 
-    if (AT == nullptr)
-        return nullptr;
+    if (AT == NULL)
+        return NULL;
 
     // 計算 A 的轉置矩陣
     for (int i = 0; i < rows; i++)
@@ -29,9 +30,9 @@ float* pseudoInverse(float* matrix, int rows, int cols)
         }
     }
 
-    float* product = nullptr;
-    float* inv = nullptr;
-    float* result = nullptr;
+    float* product = NULL;
+    float* inv = NULL;
+    float* result = NULL;
 
     if (rows >= cols)
     {
@@ -40,11 +41,11 @@ float* pseudoInverse(float* matrix, int rows, int cols)
             AT, matrix, cols, rows, rows, cols
         );
 
-        if (product != nullptr)
+        if (product != NULL)
             inv = Inverse(product, cols);
 
         // (A^T * A)^(-1) * A^T
-        if (inv != nullptr)
+        if (inv != NULL)
             result = matrixMultiplication(
                 inv, AT, cols, cols, cols, rows
             );
@@ -56,11 +57,11 @@ float* pseudoInverse(float* matrix, int rows, int cols)
             matrix, AT, rows, cols, cols, rows
         );
 
-        if (product != nullptr)
+        if (product != NULL)
             inv = Inverse(product, rows);
 
         // A^T * (A * A^T)^(-1)
-        if (inv != nullptr)
+        if (inv != NULL)
             result = matrixMultiplication(
                 AT, inv, cols, rows, rows, rows
             );
@@ -69,7 +70,7 @@ float* pseudoInverse(float* matrix, int rows, int cols)
     // 釋放暫存矩陣
     free(AT);
     free(product);
-    delete[] inv;
+    free(inv);
 
     return result;
 }

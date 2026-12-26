@@ -1,5 +1,6 @@
+
 #include "matrixOp.h"
-#include <cmath>
+#include <stdlib.h>
 
 // 計算 2x2 矩陣的行列式
 float det2x2(float* matrix)
@@ -22,10 +23,14 @@ float det3x3(float* matrix)
 // 計算伴隨矩陣
 float* Adjoint(float* matrix, int size)
 {
-    if (matrix == nullptr || (size != 2 && size != 3))
-        return nullptr;
+    if (matrix == NULL || (size != 2 && size != 3))
+        return NULL;
 
-    float* adj = new float[size * size];
+    float* adj = malloc(size * size * sizeof(float));
+
+    // 檢查記憶體配置是否成功
+    if (adj == NULL)
+        return NULL;
 
     if (size == 2)
     {
@@ -68,8 +73,8 @@ float* Adjoint(float* matrix, int size)
 // 計算反矩陣
 float* Inverse(float* matrix, int size)
 {
-    if (matrix == nullptr || (size != 2 && size != 3))
-        return nullptr;
+    if (matrix == NULL || (size != 2 && size != 3))
+        return NULL;
 
     float det;
 
@@ -80,9 +85,13 @@ float* Inverse(float* matrix, int size)
 
     // 行列式為零時，不存在反矩陣
     if (det == 0.0f)
-        return nullptr;
+        return NULL;
 
     float* inverse = Adjoint(matrix, size);
+
+    // 檢查伴隨矩陣是否成功建立
+    if (inverse == NULL)
+        return NULL;
 
     for (int i = 0; i < size * size; i++)
     {
